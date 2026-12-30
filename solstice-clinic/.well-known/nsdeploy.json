@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "solstice_clinic",
+      "front_man": "solstice_desk",
+      "aliases": [
+        "solstice_clinic",
+        "solstice_desk"
+      ],
+      "url": "solstice_clinic"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

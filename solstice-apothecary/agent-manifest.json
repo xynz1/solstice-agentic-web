@@ -1,0 +1,84 @@
+{
+  "brand": "Solstice Apothecary Desk",
+  "networks": [
+    {
+      "name": "solstice_apothecary",
+      "front_man": "apothecary_desk",
+      "hocon": "./solstice_apothecary.network.json",
+      "description": "Search our formulary, check live stock, compare generic vs. brand pricing, read pharmacy policies, and reserve or cancel counter pickup holds.",
+      "tags": [
+        "agentified-website",
+        "pharmacy",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Is generic Amoxicillin 500 mg in stock, how many packs are left, and how much cheaper is it than the brand?",
+        "What OTC allergy medications do you carry and what would 2 packs of generic Cetirizine 10 mg cost?",
+        "Reserve 1 pack of generic Ibuprofen 400 mg for pickup Monday two weeks from today between 11:00-13:00 for Maya Brooks.",
+        "Look up pickup hold RX-504K under the last name Nolan.",
+        "Can you prescribe antibiotics for my sore throat or mail medications to my home?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This pharmacy assistant calls no external peer networks; it serves visitors directly and shares public formulary reads with partner clinics via its action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "solstice_apothecary",
+    "front_man": "apothecary_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1b4d3e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "solstice_apothecary",
+        "front_man": "apothecary_desk",
+        "aliases": [
+          "solstice_apothecary",
+          "apothecary_desk"
+        ],
+        "url": "solstice_apothecary"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_apothecary_state",
+      "get_pharmacy_policies",
+      "search_medications",
+      "quote_medication",
+      "look_up_hold",
+      "place_hold",
+      "cancel_hold"
+    ]
+  }
+}

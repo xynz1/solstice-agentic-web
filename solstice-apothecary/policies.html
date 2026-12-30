@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pharmacy Policies — Solstice Apothecary</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="top-bar">
+      <div class="container">
+        <span><strong>Safety Notice:</strong> Call 911 or Poison Control (1-800-222-1222) for medication emergencies.</span>
+        <a href="./index.html" style="color:#ffffff;">Back to Apothecary Desk</a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html">
+          <img src="./favicon.svg" alt="Solstice Apothecary emblem">
+          <span>
+            <span class="brand-name">Solstice Apothecary</span>
+            <span class="brand-sub">Dispensing, Pickup Holds &amp; Privacy Policies</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Policies navigation">
+          <a href="./index.html#formulary">Formulary</a>
+          <a href="./index.html#hold-section">Reserve Pickup</a>
+          <a class="nav-pill" href="./index.html#assistant">Ask AI Desk</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding: 36px 24px 56px;">
+      <section id="rx-verification" class="page-section" style="padding-top:0;">
+        <h1>Prescription Verification &amp; Clinical Boundaries</h1>
+        <p>Solstice Apothecary dispenses approved generic and brand outpatient medications and OTC staples. Our website and AI assistant cannot prescribe medications, diagnose symptoms, dispense controlled substances, or ship drugs by mail.</p>
+        <ul>
+          <li>Items marked <strong>Rx</strong> (Amoxicillin 500 mg, Azithromycin 250 mg, Albuterol HFA Inhaler, Metformin ER 500 mg) require a valid clinician prescription or e-Rx on file and photo ID at pickup.</li>
+          <li>Items marked <strong>OTC</strong> may be held and purchased at the counter with no prescription required.</li>
+          <li>For dosing changes, drug interactions, or medical evaluation, speak directly with our pharmacist at (555) 014-8895 or book a visit with <a href="https://solstice-clinic.vipexcel2027.workers.dev/">Solstice Field Clinic</a>.</li>
+        </ul>
+      </section>
+
+      <section id="pickup-hold-terms" class="page-section">
+        <h2>Pickup Hold Rules &amp; Pricing Policy</h2>
+        <table class="policy-table">
+          <thead>
+            <tr>
+              <th>Policy Item</th>
+              <th>Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Hold Reservation Fee</td>
+              <td>$0.00 (Free to place and free to cancel anytime)</td>
+            </tr>
+            <tr>
+              <td>Hold Expiration</td>
+              <td>Held for 48 hours past the chosen pickup window, then automatically returned to shelf stock</td>
+            </tr>
+            <tr>
+              <td>Quantity Limit</td>
+              <td>Up to 3 packs per hold per medication, subject to live in-stock quantity</td>
+            </tr>
+            <tr>
+              <td>Generic Substitution</td>
+              <td>FDA-equivalent generics are stocked alongside brand options at 45–75% lower counter prices</td>
+            </tr>
+            <tr>
+              <td>Payment</td>
+              <td>No online payment or credit card collection; all totals are paid in person at the pharmacy counter</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="privacy-sly-data" class="page-section" style="border-bottom:0;">
+        <h2>Privacy &amp; Cross-Site Bridge Rules</h2>
+        <ul>
+          <li>Other customers' pickup holds are never listed; exact hold code and matching last name are required to look up or cancel a hold.</li>
+          <li>When partner clinics call Solstice Apothecary through the Open Agentic Web bridge, only public formulary catalog, live stock counts, generic/brand quotes, and pharmacy policies are shared.</li>
+          <li>When a pickup hold is placed, the generated hold code is also passed via the private <code>rx_hold_code</code> <code>sly_data</code> channel so the user receives it privately without leaking patient PII across sites.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

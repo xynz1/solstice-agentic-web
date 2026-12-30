@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solstice Field Clinic — Community Health &amp; Appointment Desk</title>
+    <meta name="description" content="Book outpatient visits, compare copay and self-pay rates, check open slots, and coordinate prescriptions with partner Solstice Apothecary.">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="agent-manifest" href="./agent-manifest.json">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./js/app.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <div class="emergency-bar">
+      <div class="container">
+        <span id="emergency-disclaimer-fact"><strong>Not for emergencies:</strong> If you are experiencing a life-threatening emergency, chest pain, or severe shortness of breath, call 911 or go to the nearest emergency room immediately.</span>
+        <span id="clinic-hours-fact">Mon–Sat · 08:00–17:30 · Closed Sundays</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html">
+          <img src="./favicon.svg" alt="Solstice Field Clinic emblem">
+          <span>
+            <span class="brand-name">Solstice Field Clinic</span>
+            <span class="brand-sub">Community Health &amp; Appointment Desk</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#clinicians">Clinicians</a>
+          <a href="#booking-section">Find &amp; Book</a>
+          <a href="#manage-section">Manage Visit</a>
+          <a id="policies-nav-link" href="./policies.html">Clinic Policies</a>
+          <a class="nav-pill" href="#assistant">AI Desk</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">Open Agentic Healthcare Desk</span>
+            <h1>Step-free community care with clear upfront rates.</h1>
+            <p class="hero-lead">
+              Browse our four clinicians across Family Medicine, Pediatrics, Sports &amp; Rehab, and Preventive Lab.
+              Compare insured copays and transparent self-pay fees, reserve an open slot, or ask our browser-native AI desk to help — including coordinating medication pickup checks with our independent partner pharmacy.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#booking-section">Find an Open Slot</a>
+              <a class="btn btn-outline" href="#assistant">Ask Solstice Desk AI</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-box">
+                <strong>4 Clinicians</strong>
+                <span>5 languages · 100% step-free</span>
+              </div>
+              <div class="stat-box">
+                <strong>$0 Online Payment</strong>
+                <span>Pay transparently at check-in</span>
+              </div>
+              <div class="stat-box">
+                <strong>Partner Pharmacy</strong>
+                <span>Cross-origin agent federation</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-art">
+            <img src="./img/hero-clinic.svg" alt="Illustration of Solstice Field Clinic step-free pavilion">
+          </div>
+        </div>
+      </section>
+
+      <section id="clinicians" class="page-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Our Clinicians</h2>
+              <p>Every exam room is on the ground floor with wide step-free doorways. Filter by specialty or language spoken.</p>
+            </div>
+            <div class="filter-bar" aria-label="Filter clinicians">
+              <select id="filter-specialty" aria-label="Filter by specialty">
+                <option value="">All specialties</option>
+                <option value="Family Medicine">Family Medicine</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="Sports & Rehab">Sports &amp; Rehab</option>
+                <option value="Preventive Lab">Preventive Lab</option>
+              </select>
+              <select id="filter-language" aria-label="Filter by language">
+                <option value="">All languages</option>
+                <option value="English">English</option>
+                <option value="Mandarin">Mandarin</option>
+                <option value="Spanish">Spanish</option>
+                <option value="French">French</option>
+                <option value="Swedish">Swedish</option>
+              </select>
+            </div>
+          </div>
+          <div id="clinician-grid" class="clinician-grid"></div>
+        </div>
+      </section>
+
+      <section id="booking-section" class="page-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Find a Slot &amp; Book an Appointment</h2>
+              <p>Check live open times Monday through Saturday up to 90 days ahead, estimate your visit total, and confirm your booking. <span id="payment-policy-fact">No payment is taken online; copays and self-pay fees are settled at the clinic desk.</span></p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="panel">
+              <h3>1. Live Slot Finder</h3>
+              <form id="slot-search-form">
+                <div class="field">
+                  <label for="slot-search-date">Visit date (Mon–Sat)</label>
+                  <input id="slot-search-date" type="date" required>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="slot-search-specialty">Specialty (optional)</label>
+                    <select id="slot-search-specialty">
+                      <option value="">Any specialty</option>
+                      <option value="Family Medicine">Family Medicine</option>
+                      <option value="Pediatrics">Pediatrics</option>
+                      <option value="Sports & Rehab">Sports &amp; Rehab</option>
+                      <option value="Preventive Lab">Preventive Lab</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="slot-search-language">Language (optional)</label>
+                    <select id="slot-search-language">
+                      <option value="">Any language</option>
+                      <option value="English">English</option>
+                      <option value="Mandarin">Mandarin</option>
+                      <option value="Spanish">Spanish</option>
+                      <option value="French">French</option>
+                      <option value="Swedish">Swedish</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-sage">Search Open Slots</button>
+              </form>
+              <div id="slot-results" aria-live="polite"></div>
+            </div>
+
+            <div class="panel">
+              <h3>2. Price Calculator &amp; Booking Form</h3>
+              <div id="quote-summary" class="quote-box" aria-live="polite"></div>
+              <div id="booking-error" class="form-error" role="alert" hidden></div>
+
+              <form id="booking-form" novalidate>
+                <div class="field">
+                  <label for="booking-clinician">Clinician</label>
+                  <select id="booking-clinician" required></select>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="booking-date">Date</label>
+                    <input id="booking-date" type="date" required>
+                  </div>
+                  <div class="field">
+                    <label for="booking-time">Time slot</label>
+                    <select id="booking-time" required></select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="booking-billing">Billing mode</label>
+                  <select id="booking-billing" required>
+                    <option value="insured">Insured (accepted HMO/PPO copay)</option>
+                    <option value="self-pay">Self-pay (transparent cash rate)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Optional visit add-ons</label>
+                  <div id="booking-addons" class="addons-group"></div>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="patient-first-name">First name</label>
+                    <input id="patient-first-name" type="text" maxlength="60" required autocomplete="given-name">
+                  </div>
+                  <div class="field">
+                    <label for="patient-last-name">Last name</label>
+                    <input id="patient-last-name" type="text" maxlength="60" required autocomplete="family-name">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="patient-email">Email</label>
+                    <input id="patient-email" type="email" maxlength="120" required autocomplete="email">
+                  </div>
+                  <div class="field">
+                    <label for="patient-phone">Phone (optional)</label>
+                    <input id="patient-phone" type="tel" maxlength="20" autocomplete="tel" placeholder="555-0199">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="patient-reason">Brief reason for visit (optional, no sensitive history needed)</label>
+                  <textarea id="patient-reason" rows="2" maxlength="400" placeholder="e.g., Annual checkup, sprained ankle, or travel vaccine"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Book Appointment</button>
+              </form>
+
+              <div id="booking-confirmation" class="confirm-card" aria-live="polite" hidden></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="manage-section" class="page-section">
+        <div class="container two-col">
+          <div class="panel">
+            <h2>Manage or Cancel an Appointment</h2>
+            <p class="small-muted">Enter your confirmation code and last name to check your appointment details, see today's cancellation fee, or cancel. Demo records ready to test: <code>SC-482M</code> (last name <code>Nolan</code>, free cancellation) and <code>SC-917R</code> (last name <code>Patel</code>, $25 late fee).</p>
+            <div id="lookup-error" class="form-error" role="alert" hidden></div>
+            <form id="lookup-form" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="lookup-code">Confirmation code</label>
+                  <input id="lookup-code" type="text" maxlength="12" placeholder="SC-482M" required>
+                </div>
+                <div class="field">
+                  <label for="lookup-last-name">Patient last name</label>
+                  <input id="lookup-last-name" type="text" maxlength="60" placeholder="Nolan" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-outline">Look Up Appointment</button>
+            </form>
+            <div id="lookup-result" class="confirm-card" aria-live="polite" hidden></div>
+          </div>
+
+          <div class="partner-banner">
+            <div>
+              <span class="badge badge-terra">Linked Open Agentic Partner</span>
+              <h3>Solstice Apothecary — Partner Pharmacy</h3>
+              <p id="partner-apothecary-fact">Need a prescription or OTC medication after your clinic visit? Our independent partner pharmacy across the courtyard publishes its own Open Agentic Web network for checking medication stock, generic vs. brand pricing, and pickup windows. No patient name, email, phone, or appointment code is ever shared with the pharmacy.</p>
+            </div>
+            <a id="partner-apothecary-link" class="btn btn-sage" href="https://solstice-apothecary.vipexcel2027.workers.dev/" target="_blank" rel="noopener">Visit Solstice Apothecary</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="assistant" class="page-section assistant" aria-labelledby="assistant-heading">
+        <div class="container">
+          <h2 id="assistant-heading">Ask Solstice Field Clinic Desk</h2>
+          <p>Check clinicians, languages, copay or self-pay estimates, open appointment slots, clinic policies, book or cancel visits, or ask partner Solstice Apothecary about medication stock and generic pricing.</p>
+          <p class="assistant-note">Your messages and the page data the assistant reads go directly from your browser to the LLM provider you configure below (BYOK). You always confirm any appointment booking, cancellation, or cross-site pharmacy check before it runs.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the clinic page directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>Location &amp; Hours</h3>
+          <p id="clinic-address-fact">410 Alder Courtyard, Ground Floor Suites 101–108, Meadowbrook</p>
+          <p>Monday–Saturday, 08:00–17:30 · Closed Sundays</p>
+        </div>
+        <div>
+          <h3>Front Desk Contact</h3>
+          <p id="clinic-phone-fact">Clinic Desk: (555) 014-8820 (non-emergency scheduling &amp; records)</p>
+          <p>All appointments in this demo are saved locally in your browser.</p>
+        </div>
+        <div>
+          <h3>Open Agentic Web</h3>
+          <p><a href="./policies.html">Clinic Policies &amp; Privacy</a></p>
+          <p><a href="./agent-manifest.json">Agent Manifest (JSON)</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

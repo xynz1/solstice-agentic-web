@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clinic Policies — Solstice Field Clinic</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="emergency-bar">
+      <div class="container">
+        <span><strong>Emergency Disclaimer:</strong> Call 911 or visit an emergency department for life-threatening symptoms.</span>
+        <a href="./index.html" style="color:#ffffff;">Back to Appointment Desk</a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html">
+          <img src="./favicon.svg" alt="Solstice Field Clinic emblem">
+          <span>
+            <span class="brand-name">Solstice Field Clinic</span>
+            <span class="brand-sub">Clinic Policies, Triage &amp; Privacy Rules</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Policies navigation">
+          <a href="./index.html#clinicians">Clinicians</a>
+          <a href="./index.html#booking-section">Find &amp; Book</a>
+          <a class="nav-pill" href="./index.html#assistant">Ask AI Desk</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding: 36px 24px 56px;">
+      <section id="emergency-triage" class="page-section" style="padding-top:0;">
+        <h1>Clinic Triage &amp; Emergency Disclaimer</h1>
+        <p>Solstice Field Clinic provides non-emergency outpatient care only. Our appointment desk and AI assistant do not provide medical diagnosis, prescribe controlled substances, or handle emergencies.</p>
+        <ul>
+          <li>Call 911 or go to the nearest emergency room for chest pain, trouble breathing, stroke signs, severe bleeding, head trauma, or suicidal crisis (call or text 988).</li>
+          <li>Pediatrics visits with Dr. Tomas Rivera serve patients ages 0 through 17. A parent or legal guardian must accompany minors.</li>
+          <li>Preventive Lab appointments with Hannah Lind, PA-C require an 8-hour fast for lipid and glucose panels; plain water and regular medications are fine unless directed otherwise.</li>
+        </ul>
+      </section>
+
+      <section id="cancellation-schedule" class="page-section">
+        <h2>Cancellation &amp; No-Show Fee Schedule</h2>
+        <p>Please cancel as early as possible so another community patient can use the slot. No fees are ever charged online; any applicable desk fee is settled at your next visit.</p>
+        <table class="policy-table">
+          <thead>
+            <tr>
+              <th>Notice Given</th>
+              <th>Fee</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>24+ hours (2+ calendar days) before visit date</td>
+              <td>$0.00 (Free)</td>
+              <td>Cancel online, through the AI desk, or by phone at (555) 014-8820.</td>
+            </tr>
+            <tr>
+              <td>Less than 24 hours (same day or next day)</td>
+              <td>$25.00</td>
+              <td>Applies to late cancellations; may be waived for documented medical emergencies.</td>
+            </tr>
+            <tr>
+              <td>Missed appointment (no-show)</td>
+              <td>$35.00</td>
+              <td>Arriving more than 15 minutes late may require rescheduling.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="billing-accessibility" class="page-section">
+        <h2>Billing Transparency, Languages &amp; Step-Free Access</h2>
+        <ul>
+          <li>No online payments or credit card details are accepted on this website. All copays and self-pay fees are collected at the clinic check-in desk.</li>
+          <li>Accepted insurance plans pay the listed clinician copay ($15–$30) plus optional add-on copays. Uninsured visitors receive transparent self-pay rates ($75–$125).</li>
+          <li>All four exam suites (Suites 101, 102, 104, and 108) are on the ground floor with step-free ramps, wide doorways, and an accessible patient lift in Suite 108.</li>
+          <li>In-person care is offered in English, Mandarin, Spanish, French, and Swedish.</li>
+        </ul>
+      </section>
+
+      <section id="privacy-cross-site" class="page-section" style="border-bottom:0;">
+        <h2>Privacy &amp; Cross-Site Partner Rules (No-PII Boundary)</h2>
+        <p>Your appointment records remain in your own browser storage in this clinic desk application. Other patients' records are never visible unless an exact confirmation code and matching last name are supplied.</p>
+        <ul>
+          <li>When you approve a cross-site check with our partner pharmacy <a href="https://solstice-apothecary.vipexcel2027.workers.dev/">Solstice Apothecary</a>, the clinic assistant sends only general medication or pickup window questions (under 140 characters).</li>
+          <li>Patient names, emails, phone numbers, dates of birth, symptoms, and clinic appointment codes are strictly prohibited in cross-site requests.</li>
+          <li>Only the private <code>rx_hold_code</code> context field is permitted across the <code>sly_data</code> boundary so visitors can keep a pharmacy pickup reference privately without exposing it to external prompts.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

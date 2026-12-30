@@ -1,0 +1,88 @@
+{
+  "brand": "Solstice Field Clinic Desk",
+  "networks": [
+    {
+      "name": "solstice_clinic",
+      "front_man": "solstice_desk",
+      "hocon": "./solstice_clinic.network.json",
+      "description": "Ask about clinicians, languages, copay or self-pay rates, open slots, and clinic policies, book or cancel a visit, or check medication stock with Solstice Apothecary.",
+      "tags": [
+        "agentified-website",
+        "healthcare",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Which clinicians speak Spanish or Mandarin, and are all exam rooms step-free?",
+        "What slots are open tomorrow for Family Medicine, and how much is a self-pay visit with a preventive lab panel?",
+        "Fill the booking form for Hannah Lind on Monday two weeks from today at 10:00 as self-pay with the preventive lab panel.",
+        "How much would it cost to cancel appointment SC-482M under the last name Nolan today?",
+        "Does our partner pharmacy Solstice Apothecary have generic Amoxicillin 500 mg in stock and what does it cost?",
+        "Can you diagnose my chest pain or charge my credit card online for a visit?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://solstice-apothecary.vipexcel2027.workers.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner pharmacy in allowed_peers after visitor confirmation."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "solstice_clinic",
+    "front_man": "solstice_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#155e63"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "solstice_clinic",
+        "front_man": "solstice_desk",
+        "aliases": [
+          "solstice_clinic",
+          "solstice_desk"
+        ],
+        "url": "solstice_clinic"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_clinic_state",
+      "get_clinic_policies",
+      "search_slots",
+      "quote_visit",
+      "fill_booking_form",
+      "look_up_appointment",
+      "book_appointment",
+      "cancel_appointment"
+    ]
+  }
+}

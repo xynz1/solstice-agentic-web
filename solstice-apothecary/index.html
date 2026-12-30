@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solstice Apothecary — Independent Partner Pharmacy &amp; Rx Pickup Desk</title>
+    <meta name="description" content="Check live OTC and generic prescription stock, compare generic vs. brand pricing, and reserve a free counter pickup hold at Solstice Apothecary.">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="agent-manifest" href="./agent-manifest.json">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./js/app.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <div class="top-bar">
+      <div class="container">
+        <span id="pharmacy-safety-fact"><strong>Pharmacy Safety Notice:</strong> For drug emergencies or accidental ingestion call 911 or Poison Control (1-800-222-1222). Rx medications require a valid prescription at counter pickup.</span>
+        <span id="pharmacy-hours-fact">Mon–Sat · 09:00–18:00 · Closed Sundays</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html">
+          <img src="./favicon.svg" alt="Solstice Apothecary mortar emblem">
+          <span>
+            <span class="brand-name">Solstice Apothecary</span>
+            <span class="brand-sub">Independent Partner Pharmacy &amp; Rx Pickup Desk</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#formulary">Formulary</a>
+          <a href="#hold-section">Reserve Pickup</a>
+          <a href="#manage-hold">Manage Hold</a>
+          <a id="policies-nav-link" href="./policies.html">Pharmacy Policies</a>
+          <a class="nav-pill" href="#assistant">AI Pharmacy Desk</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">Open Agentic Partner Pharmacy</span>
+            <h1>Transparent generic pricing and ready-at-counter Rx holds.</h1>
+            <p class="hero-lead">
+              Browse our 10-item community formulary of common generic prescriptions and OTC essentials.
+              Compare generic vs. brand pricing, verify live in-stock quantities, reserve a free pickup window,
+              or let partner clinics query our public stock bridge directly through the Open Agentic Web.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#formulary">Browse Formulary</a>
+              <a class="btn btn-outline" href="#assistant">Ask Apothecary Desk AI</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-box">
+                <strong>10 Formulary Items</strong>
+                <span>4 Rx generics · 6 OTC staples</span>
+              </div>
+              <div class="stat-box">
+                <strong>$0 Hold Fee</strong>
+                <span>48-hour hold · Pay at counter</span>
+              </div>
+              <div class="stat-box">
+                <strong>Private Hold Codes</strong>
+                <span>Protected via sly_data boundary</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-art">
+            <img src="./img/hero-apothecary.svg" alt="Illustration of Solstice Apothecary counter and herb shelves">
+          </div>
+        </div>
+      </section>
+
+      <section id="formulary" class="page-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Live Community Formulary</h2>
+              <p>Real-time counter inventory and side-by-side generic vs. brand pricing. <span id="pharmacy-payment-fact">All pickup holds are free to place and cancel; payment is collected at the pharmacy counter.</span></p>
+            </div>
+            <div class="filter-bar" aria-label="Filter formulary">
+              <input id="formulary-query" type="search" placeholder="Search medication or brand…">
+              <select id="formulary-category" aria-label="Filter by category">
+                <option value="">All categories</option>
+                <option value="Antibiotic">Antibiotic</option>
+                <option value="Respiratory">Respiratory</option>
+                <option value="Metabolic">Metabolic</option>
+                <option value="Pain & Fever">Pain &amp; Fever</option>
+                <option value="Allergy">Allergy</option>
+                <option value="Digestive">Digestive</option>
+                <option value="Preventive Wellness">Preventive Wellness</option>
+              </select>
+              <select id="formulary-rx" aria-label="Filter by Rx or OTC">
+                <option value="all">Rx &amp; OTC</option>
+                <option value="rx">Rx Only</option>
+                <option value="otc">OTC Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="formulary-table">
+              <thead>
+                <tr>
+                  <th>Medication</th>
+                  <th>Type &amp; Category</th>
+                  <th>Stock</th>
+                  <th>Generic</th>
+                  <th>Brand</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="formulary-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="hold-section" class="page-section">
+        <div class="container two-col">
+          <div class="panel">
+            <h2>Schedule a Pickup Hold</h2>
+            <div id="hold-quote-summary" class="quote-box" aria-live="polite"></div>
+            <div id="hold-error" class="form-error" role="alert" hidden></div>
+
+            <form id="hold-form" novalidate>
+              <div class="field">
+                <label for="hold-medication">Medication</label>
+                <select id="hold-medication" required></select>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="hold-formulation">Formulation</label>
+                  <select id="hold-formulation" required>
+                    <option value="generic">Generic (recommended value)</option>
+                    <option value="brand">Brand name</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="hold-quantity">Quantity (1–3 packs)</label>
+                  <select id="hold-quantity" required>
+                    <option value="1">1 pack</option>
+                    <option value="2">2 packs</option>
+                    <option value="3">3 packs</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="hold-date">Pickup date (Mon–Sat)</label>
+                  <input id="hold-date" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="hold-window">Pickup window</label>
+                  <select id="hold-window" required></select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="customer-first-name">First name</label>
+                  <input id="customer-first-name" type="text" maxlength="60" required autocomplete="given-name">
+                </div>
+                <div class="field">
+                  <label for="customer-last-name">Last name</label>
+                  <input id="customer-last-name" type="text" maxlength="60" required autocomplete="family-name">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="customer-phone">Phone (optional)</label>
+                  <input id="customer-phone" type="tel" maxlength="20" placeholder="555-0142" autocomplete="tel">
+                </div>
+                <div class="field">
+                  <label for="customer-note">Counter note (optional)</label>
+                  <input id="customer-note" type="text" maxlength="300" placeholder="e.g., Easy-open cap">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Reserve Pickup Hold</button>
+            </form>
+
+            <div id="hold-confirmation" class="confirm-card" aria-live="polite" hidden></div>
+          </div>
+
+          <div>
+            <div id="manage-hold" class="panel">
+              <h2>Look Up or Cancel a Pickup Hold</h2>
+              <p class="small-muted">Enter your pickup hold code and last name. Demo hold ready to test: <code>RX-504K</code> (last name <code>Nolan</code>).</p>
+              <div id="hold-lookup-error" class="form-error" role="alert" hidden></div>
+              <form id="hold-lookup-form" novalidate>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="hold-lookup-code">Hold code</label>
+                    <input id="hold-lookup-code" type="text" maxlength="12" placeholder="RX-504K" required>
+                  </div>
+                  <div class="field">
+                    <label for="hold-lookup-last-name">Last name</label>
+                    <input id="hold-lookup-last-name" type="text" maxlength="60" placeholder="Nolan" required>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-outline">Look Up Hold</button>
+              </form>
+              <div id="hold-lookup-result" class="confirm-card" aria-live="polite" hidden></div>
+            </div>
+
+            <div class="partner-banner">
+              <span class="badge badge-emerald">Partner Courtyard Clinic</span>
+              <h3>Solstice Field Clinic</h3>
+              <p id="partner-clinic-fact">Need an outpatient consultation or a prescription renewal before pickup? Visit our independent partner clinic across Alder Courtyard. Solstice Apothecary shares public formulary stock and pricing with Solstice Field Clinic via our read-only Open Agentic action bridge.</p>
+              <a id="partner-clinic-link" class="btn btn-sage" href="https://solstice-clinic.vipexcel2027.workers.dev/" target="_blank" rel="noopener">Visit Solstice Field Clinic</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="assistant" class="page-section assistant" aria-labelledby="assistant-heading">
+        <div class="container">
+          <h2 id="assistant-heading">Ask Solstice Apothecary Desk</h2>
+          <p>Search our formulary, verify in-stock quantities, compare generic vs. brand totals, read pharmacy policies, or reserve and cancel counter pickup holds.</p>
+          <p class="assistant-note">Your messages and the formulary data read by the assistant go directly from your browser to the LLM provider you select below (BYOK). You always confirm before a pickup hold is placed or cancelled.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the pharmacy page directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>Apothecary Counter</h3>
+          <p id="pharmacy-address-fact">414 Alder Courtyard, Ground Floor, Meadowbrook (across from Solstice Field Clinic)</p>
+          <p>Monday–Saturday, 09:00–18:00 · Closed Sundays</p>
+        </div>
+        <div>
+          <h3>Pharmacist Desk</h3>
+          <p id="pharmacy-phone-fact">Pharmacy Counter: (555) 014-8895 (dispensing &amp; stock inquiries)</p>
+          <p>Pickup holds in this demo are saved locally in your browser.</p>
+        </div>
+        <div>
+          <h3>Open Agentic Web</h3>
+          <p><a href="./policies.html">Pharmacy Policies &amp; Privacy</a></p>
+          <p><a href="./agent-manifest.json">Agent Manifest (JSON)</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

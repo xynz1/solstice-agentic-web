@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "solstice_apothecary",
+      "front_man": "apothecary_desk",
+      "aliases": [
+        "solstice_apothecary",
+        "apothecary_desk"
+      ],
+      "url": "solstice_apothecary"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
